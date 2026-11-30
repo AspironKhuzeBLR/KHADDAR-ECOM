@@ -1377,3 +1377,56 @@
     height: 40px; 
   }
 }
+
+/* ==========================================================================
+   Pawas Gupta section (inside Community2) - tagline & subheadings
+   ========================================================================== */
+.community-page-v2 .story-tagline {
+  font-style: italic;
+  font-weight: 300;
+  color: #8C6C5F;
+}
+
+/* Tighter gap between the Varun and Pawas sections */
+.community-page-v2 .pawas-section {
+  padding-top: 20px;
+}
+
+.community-page-v2 .story-subheading {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #6F3132;
+  margin: 22px 0 10px;
+  padding-left: 15px;
+}
+
+.community-page-v2 .story-closing {
+  font-style: italic;
+}
+
+@media (max-width: 576px) {
+  .community-page-v2 .story-subheading { font-size: 1.1rem; padding-left: 10px; }
+}
+
+
+.community-page-v2 .story-read-more-btn {
+  align-self: flex-start;
+  margin: 8px 0 10px 15px;
+  padding: 8px 26px;
+  background: transparent;
+  border: 1px solid #6F3132;
+  color: #6F3132;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.community-page-v2 .story-read-more-btn:hover {
+  background: #6F3132;
+  color: #F7F7F0;
+}

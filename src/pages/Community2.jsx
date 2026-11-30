@@ -7,6 +7,8 @@ const Community2 = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [pawasSlide, setPawasSlide] = useState(0);
+  const [showMorePawas, setShowMorePawas] = useState(false);
   const videoRef = useRef(null);
 
   const artisanImages = [
@@ -15,6 +17,18 @@ const Community2 = () => {
     "/blog-images/IMG_5386.JPG.jpeg",
     "/blog-images/IMG_5387.JPG.jpeg",
   ];
+
+  const pawasImages = [
+    "/blog-images/IMG_9239.JPEG",
+    "/blog-images/IMG_9240.JPEG",
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPawasSlide((prev) => (prev + 1) % pawasImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [pawasImages.length]);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -152,6 +166,151 @@ const Community2 = () => {
         </div>
       </section>
 
+      {/* Artists & Allies - Pawas Gupta */}
+      <section className="artisan-story-section pawas-section">
+        <div className="container">
+          <div className="artisan-story-wrapper">
+            <div className="story-icon">❖</div>
+            <span className="story-label">Artists & Allies</span>
+            <h2 className="story-heading">Pawas Gupta</h2>
+
+            <div className="story-content-grid">
+              <div className="story-pattern story-pattern-left">
+                <div className="pattern-diamond"></div>
+                <div className="pattern-dots"></div>
+              </div>
+              <div className="story-pattern story-pattern-right">
+                <div className="pattern-diamond"></div>
+                <div className="pattern-dots"></div>
+              </div>
+
+              <div className="story-photo-section">
+                <div className="story-photo-wrapper">
+                  <div className="carousel-container">
+                    {pawasImages.map((image, index) => (
+                      <div
+                        key={index}
+                        className={`carousel-slide ${index === pawasSlide ? "active" : ""}`}
+                        style={{
+                          opacity: index === pawasSlide ? 1 : 0,
+                          transform:
+                            index === pawasSlide ? "scale(1)" : "scale(0.95)",
+                        }}
+                      >
+                        <img
+                          src={image}
+                          alt={`Pawas Gupta ${index + 1}`}
+                          className="story-collage-image"
+                        />
+                        <div className="glow-sweep"></div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="image-outline-glow"></div>
+                </div>
+              </div>
+
+              <div className="story-text-content">
+                <div className="text-decorative-accent"></div>
+                <p className="story-paragraph story-tagline">
+                  A meeting of rhythm, roots and reinvention.
+                </p>
+                <p className="story-paragraph">
+                  Some collaborations are born out of a shared appreciation for
+                  creativity. Others emerge from the natural coming together of
+                  different worlds. Our collaboration with Pawas Gupta is a
+                  little of both.
+                </p>
+                <p className="story-paragraph">
+                  Based in Berlin, Pawas is a DJ, electronic music producer and
+                  sound artist. His relationship with music began early. Growing
+                  up in a musical household, he learnt the tabla as a child and
+                  would occasionally accompany his father, a sitar player, on
+                  stage. It was an introduction to rhythm that would stay with
+                  him, even as his musical interests took him in a different
+                  direction.
+                </p>
+                <p className="story-paragraph">
+                  He started DJing in India at 17 and moved to Europe in 2004.
+                  Eventually making Berlin his home, he found himself immersed
+                  in its electronic music culture. Over the years, his work has
+                  taken him from DJing and music production to A&R and curating
+                  electronic music for Berlin's FluxFM.
+                </p>
+
+                <h3 className="story-subheading">The collaboration</h3>
+                <p className="story-paragraph">
+                  Music has been one of the ways Pawas and Khaddar have come
+                  together. He has mixed and mastered our title theme song and
+                  the ad film for Threads of Travancore, our collection inspired
+                  by Kerala's textile heritage.
+                </p>
+                <p className="story-paragraph">
+                  Our association also found its way onto the runway at
+                  Bangalore Fashion Week, where we featured some of Pawas's
+                  music as part of the show's soundtrack. It was another
+                  opportunity to bring our creative worlds together, this time
+                  through fashion and sound.
+                </p>
+                <p className="story-paragraph">
+                  Sound has always been an important part of how we tell our
+                  stories. While we explore ideas through textiles and design,
+                  Pawas brings his own language through music. This exchange of
+                  ideas across creative disciplines is what makes this
+                  association particularly special.
+                </p>
+
+                <h3 className="story-subheading">
+                  A little bit of Berlin, a touch of Khaddar.
+                </h3>
+                <p className="story-paragraph">
+                  For this collaboration, we wanted to bring a little of
+                  Pawas's world into something made by Khaddar.
+                </p>
+                <p className="story-paragraph">
+                  The shirt takes inspiration from Berlin's distinctive black
+                  aesthetic. We brought this idea to life using Khaddar
+                  handloom, dyed with natural charcoal pigment to achieve its
+                  deep black colour.
+                </p>
+                {showMorePawas && (
+                  <>
+                    <p className="story-paragraph">
+                      The design is simple and minimalistic, much like Pawas's
+                      personal style. After all, this collaboration is about him,
+                      and we wanted the garment to reflect just that, with Pawas
+                      taking centre stage.
+                    </p>
+                    <p className="story-paragraph">
+                      What came together was a shirt that brings two influences into
+                      one: Berlin's contemporary culture and India's handloom
+                      traditions.
+                    </p>
+                    <p className="story-paragraph">
+                      For us, this is what collaborations are about. They don't
+                      always have to follow a brief or fit into a particular
+                      category. Sometimes, they grow out of shared interests,
+                      conversations and the people we enjoy creating with.
+                    </p>
+                    <p className="story-paragraph story-closing">
+                      And this one is a little special to us.
+                    </p>
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="story-read-more-btn"
+                  onClick={() => setShowMorePawas((prev) => !prev)}
+                >
+                  {showMorePawas ? "Read Less" : "Read More"}
+                </button>
+                <div className="text-decorative-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="community-video">
         <div className="video-section-wrapper">
           <video
@@ -258,4 +417,3 @@ const Community2 = () => {
 };
 
 export default Community2;
-
