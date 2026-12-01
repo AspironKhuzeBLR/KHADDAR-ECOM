@@ -19,7 +19,6 @@ const Community2 = () => {
   ];
 
   const pawasImages = [
-    "/blog-images/IMG_9239.JPEG",
     "/blog-images/IMG_9240.JPEG",
   ];
 
@@ -166,13 +165,13 @@ const Community2 = () => {
         </div>
       </section>
 
-      {/* Artists & Allies - Pawas Gupta */}
+      {/* Artists & Allies - Pawas */}
       <section className="artisan-story-section pawas-section">
         <div className="container">
           <div className="artisan-story-wrapper">
             <div className="story-icon">❖</div>
             <span className="story-label">Artists & Allies</span>
-            <h2 className="story-heading">Pawas Gupta</h2>
+            <h2 className="story-heading">Pawas</h2>
 
             <div className="story-content-grid">
               <div className="story-pattern story-pattern-left">
@@ -199,7 +198,7 @@ const Community2 = () => {
                       >
                         <img
                           src={image}
-                          alt={`Pawas Gupta ${index + 1}`}
+                          alt={`Pawas ${index + 1}`}
                           className="story-collage-image"
                         />
                         <div className="glow-sweep"></div>
@@ -218,7 +217,7 @@ const Community2 = () => {
                 <p className="story-paragraph">
                   Some collaborations are born out of a shared appreciation for
                   creativity. Others emerge from the natural coming together of
-                  different worlds. Our collaboration with Pawas Gupta is a
+                  different worlds. Our collaboration with Pawas is a
                   little of both.
                 </p>
                 <p className="story-paragraph">
